@@ -42,7 +42,7 @@ def load_class_names(path: str | None) -> list[str] | None:
     if path is not None:
         candidates = [Path(path)]
     else:
-        candidates = [PACKAGED_CLASSES_PATH, Path("data/classes.txt")]
+        candidates = [Path(PACKAGED_CLASSES_PATH)]
     for candidate in candidates:
         if candidate.exists():
             lines = candidate.read_text().splitlines()
