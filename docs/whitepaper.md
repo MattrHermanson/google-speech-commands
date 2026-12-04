@@ -81,7 +81,7 @@ LeakyReLU activation and dropout of 0.5, followed by a final linear layer that
 outputs the class scores. Linear layers were initialized with Xavier normal and
 convolution layers with Kaiming normal.
 
-![Model architecture diagram](docs/images/final-architecture.svg)
+![Model architecture diagram](images/final-architecture.svg)
 
 ## Training and Tuning
 
@@ -170,10 +170,10 @@ uv run demo
 
 ### Figures
 
-![Train v. Dev loss](docs/images/loss-graph.png)
-![No waveform and spectrogram](docs/images/no-example.png)
-![Go waveform and spectrogram](docs/images/go-example.png)
-![Down waveform and spectrogram](docs/images/down-example.png)
+![Train v. Dev loss](images/loss-graph.png)
+![No waveform and spectrogram](images/no-example.png)
+![Go waveform and spectrogram](images/go-example.png)
+![Down waveform and spectrogram](images/down-example.png)
 
 ### Key Findings
 
