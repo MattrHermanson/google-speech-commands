@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2180 680" width="2180" height="680" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <style>
+      .title { font-size: 22px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .shape-text { font-size: 10.5px; fill: #475569; text-anchor: middle; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .layer-title { font-size: 12px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .layer-sub { font-size: 10.5px; fill: #475569; text-anchor: middle; }
+      .bracket-label { font-size: 12px; font-weight: 700; text-anchor: middle; }
+      .footer { font-size: 10.5px; fill: #64748b; text-anchor: middle; }
+      .edge { stroke: #475569; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+      .box-stroke { stroke: #1e293b; stroke-width: 1; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect width="2180" height="680" fill="#ffffff" />
+
+  
+  <text x="1090" y="42" class="title">Convolutional Neural Network Architecture</text>
+
+  
+  
+  <text x="80" y="135" class="shape-text">(B, C, F, T)</text>
+  
+  <polygon points="62,190 82,190 82,390 62,390" fill="#7f8c8d" class="box-stroke" />
+  <polygon points="62,190 78,174 98,174 82,190" fill="#95a5a6" class="box-stroke" />
+  <polygon points="82,190 98,174 98,374 82,390" fill="#636e72" class="box-stroke" />
+  <text x="80" y="435" class="layer-title">Input</text>
+  <text x="80" y="450" class="layer-sub">3D input unsqueezed</text>
+  <text x="80" y="463" class="layer-sub">to (B, 1, F, T)</text>
+
+  <line x1="102" y1="285" x2="152" y2="285" class="edge" />
+
+  
+  
+  <text x="195" y="135" class="shape-text">(B, 64, F, T)</text>
+  
+  <polygon points="160,190 210,190 210,390 160,390" fill="#7e6bc4" class="box-stroke" />
+  <polygon points="160,190 176,174 226,174 210,190" fill="#9b8ad6" class="box-stroke" />
+  <polygon points="210,190 226,174 226,374 210,390" fill="#6350a8" class="box-stroke" />
+  <text x="193" y="435" class="layer-title">ZeroMeanConv2d</text>
+  <text x="193" y="450" class="layer-sub">C → 64, 3×3, pad 1</text>
+  <text x="193" y="463" class="layer-sub">zero-mean weights</text>
+
+  <line x1="230" y1="285" x2="280" y2="285" class="edge" />
+
+  
+  
+  <text x="322" y="135" class="shape-text">(B, 64, F₁, T₁)</text>
+  <polygon points="288,198 338,198 338,382 288,382" fill="#2b7de9" class="box-stroke" />
+  <polygon points="288,198 303,183 353,183 338,198" fill="#5499f0" class="box-stroke" />
+  <polygon points="338,198 353,183 353,367 338,382" fill="#1d62bd" class="box-stroke" />
+  <text x="320" y="435" class="layer-title">Conv Block 1</text>
+  <text x="320" y="450" class="layer-sub">Conv2d 64→64, 3×3</text>
+  <text x="320" y="463" class="layer-sub">BatchNorm2d + LeakyReLU</text>
+
+  <line x1="357" y1="285" x2="407" y2="285" class="edge" />
+
+  
+  
+  <text x="449" y="135" class="shape-text">(B, 64, F₂, T₂)</text>
+  <polygon points="415,206 465,206 465,374 415,374" fill="#2b7de9" class="box-stroke" />
+  <polygon points="415,206 429,192 479,192 465,206" fill="#5499f0" class="box-stroke" />
+  <polygon points="465,206 479,192 479,360 465,374" fill="#1d62bd" class="box-stroke" />
+  <text x="447" y="435" class="layer-title">Conv Block 2</text>
+  <text x="447" y="450" class="layer-sub">Conv2d 64→64, 3×3</text>
+  <text x="447" y="463" class="layer-sub">BatchNorm2d + LeakyReLU</text>
+
+  <line x1="483" y1="285" x2="533" y2="285" class="edge" />
+
+  
+  
+  <text x="572" y="135" class="shape-text">(B, 64, F₂, T₂/2)</text>
+  <polygon points="541,206 591,206 591,374 541,374" fill="#109b6c" class="box-stroke" />
+  <polygon points="541,206 549,198 599,198 591,206" fill="#2bb888" class="box-stroke" />
+  <polygon points="591,206 599,198 599,366 591,374" fill="#0b7551" class="box-stroke" />
+  <text x="570" y="435" class="layer-title">MaxPool2d</text>
+  <text x="570" y="450" class="layer-sub">kernel (1, 2)</text>
+  <text x="570" y="463" class="layer-sub">stride (1, 2)</text>
+
+  <line x1="603" y1="285" x2="653" y2="285" class="edge" />
+
+  
+  
+  <text x="708" y="135" class="shape-text">(B, 128, F₃, T₃)</text>
+  <polygon points="661,214 741,214 741,366 661,366" fill="#2b7de9" class="box-stroke" />
+  <polygon points="661,214 668,207 748,207 741,214" fill="#5499f0" class="box-stroke" />
+  <polygon points="741,214 748,207 748,359 741,366" fill="#1d62bd" class="box-stroke" />
+  <text x="705" y="435" class="layer-title">Conv Block 3</text>
+  <text x="705" y="450" class="layer-sub">Conv2d 64→128, 3×3</text>
+  <text x="705" y="463" class="layer-sub">BatchNorm2d + LeakyReLU</text>
+
+  <line x1="752" y1="285" x2="802" y2="285" class="edge" />
+
+  
+  
+  <text x="875" y="135" class="shape-text">(B, 256, F₄, T₄)</text>
+  <polygon points="810,222 930,222 930,358 810,358" fill="#2b7de9" class="box-stroke" />
+  <polygon points="810,222 816,216 936,216 930,222" fill="#5499f0" class="box-stroke" />
+  <polygon points="930,222 936,216 936,352 930,358" fill="#1d62bd" class="box-stroke" />
+  <text x="873" y="435" class="layer-title">Conv Block 4</text>
+  <text x="873" y="450" class="layer-sub">Conv2d 128→256, 3×3</text>
+  <text x="873" y="463" class="layer-sub">BatchNorm2d + LeakyReLU</text>
+
+  <line x1="940" y1="285" x2="990" y2="285" class="edge" />
+
+  
+  
+  <text x="1060" y="135" class="shape-text">(B, 256, F₄, T₄/2)</text>
+  <polygon points="998,222 1118,222 1118,358 998,358" fill="#109b6c" class="box-stroke" />
+  <polygon points="998,222 1002,218 1122,218 1118,222" fill="#2bb888" class="box-stroke" />
+  <polygon points="1118,222 1122,218 1122,354 1118,358" fill="#0b7551" class="box-stroke" />
+  <text x="1060" y="435" class="layer-title">AvgPool2d</text>
+  <text x="1060" y="450" class="layer-sub">kernel (1, 2)</text>
+  <text x="1060" y="463" class="layer-sub">stride (1, 2)</text>
+
+  <line x1="1126" y1="285" x2="1176" y2="285" class="edge" />
+
+  
+  
+  <text x="1246" y="135" class="shape-text">(B, 256, F₅, T₅)</text>
+  <polygon points="1184,230 1304,230 1304,350 1184,350" fill="#2b7de9" class="box-stroke" />
+  <polygon points="1184,230 1188,226 1308,226 1304,230" fill="#5499f0" class="box-stroke" />
+  <polygon points="1304,230 1308,226 1308,346 1304,350" fill="#1d62bd" class="box-stroke" />
+  <text x="1246" y="435" class="layer-title">Conv Block 5</text>
+  <text x="1246" y="450" class="layer-sub">Conv2d 256→256, 3×3</text>
+  <text x="1246" y="463" class="layer-sub">BatchNorm2d + LeakyReLU</text>
+
+  <line x1="1312" y1="285" x2="1362" y2="285" class="edge" />
+
+  
+  
+  <text x="1432" y="135" class="shape-text">(B, 256, F₅, T₅)</text>
+  <polygon points="1370,230 1490,230 1490,350 1370,350" fill="#2b7de9" class="box-stroke" />
+  <polygon points="1370,230 1374,226 1494,226 1490,230" fill="#5499f0" class="box-stroke" />
+  <polygon points="1490,230 1494,226 1494,346 1490,350" fill="#1d62bd" class="box-stroke" />
+  <text x="1432" y="435" class="layer-title">Conv Block 6</text>
+  <text x="1432" y="450" class="layer-sub">Conv2d 256→256, 3×3, pad 1</text>
+  <text x="1432" y="463" class="layer-sub">BatchNorm2d + LeakyReLU</text>
+
+  <line x1="1498" y1="285" x2="1548" y2="285" class="edge" />
+
+  
+  
+  <text x="1576" y="135" class="shape-text">(B, 512, F₅)</text>
+  <rect x="1556" y="230" width="40" height="120" fill="#34c38f" class="box-stroke" />
+  <text x="1576" y="435" class="layer-title">_pool_axis3</text>
+  <text x="1576" y="450" class="layer-sub">concat(mean, amax)</text>
+  <text x="1576" y="463" class="layer-sub">over dim=3</text>
+
+  <line x1="1600" y1="285" x2="1645" y2="285" class="edge" />
+
+  
+  <text x="1662" y="135" class="shape-text">(B, flat_dim)</text>
+  <rect x="1653" y="185" width="16" height="210" fill="#7f8c8d" class="box-stroke" />
+  <text x="1661" y="435" class="layer-title">Flatten</text>
+  <text x="1661" y="450" class="layer-sub">512 · F₅</text>
+
+  <line x1="1673" y1="285" x2="1715" y2="285" class="edge" />
+
+  
+  <text x="1736" y="135" class="shape-text">(B, hidden_dim)</text>
+  <rect x="1723" y="215" width="24" height="150" fill="#d9534f" class="box-stroke" />
+  <text x="1735" y="435" class="layer-title">FC Block 1</text>
+  <text x="1735" y="450" class="layer-sub">Linear → BN1d</text>
+  <text x="1735" y="463" class="layer-sub">LeakyReLU + Drop</text>
+
+  <line x1="1751" y1="285" x2="1793" y2="285" class="edge" />
+
+  
+  <text x="1814" y="135" class="shape-text">(B, hidden_dim)</text>
+  <rect x="1801" y="215" width="24" height="150" fill="#d9534f" class="box-stroke" />
+  <text x="1813" y="435" class="layer-title">FC Block 2</text>
+  <text x="1813" y="450" class="layer-sub">Linear → BN1d</text>
+  <text x="1813" y="463" class="layer-sub">LeakyReLU + Drop</text>
+
+  <line x1="1829" y1="285" x2="1871" y2="285" class="edge" />
+
+  
+  <text x="1892" y="135" class="shape-text">(B, hidden_dim)</text>
+  <rect x="1879" y="215" width="24" height="150" fill="#d9534f" class="box-stroke" />
+  <text x="1891" y="435" class="layer-title">FC Block 3</text>
+  <text x="1891" y="450" class="layer-sub">Linear → BN1d</text>
+  <text x="1891" y="463" class="layer-sub">LeakyReLU + Drop</text>
+
+  <line x1="1907" y1="285" x2="1955" y2="285" class="edge" />
+
+  
+  <text x="1982" y="135" class="shape-text">(B, num_classes)</text>
+  <rect x="1963" y="250" width="16" height="80" fill="#e67e22" class="box-stroke" />
+  <text x="1971" y="435" class="layer-title">Linear (Out)</text>
+  <text x="1971" y="450" class="layer-sub">hidden_dim →</text>
+  <text x="1971" y="463" class="layer-sub">num_classes</text>
+
+  <line x1="1983" y1="285" x2="2045" y2="285" class="edge" />
+  <text x="2082" y="289" class="layer-title" text-anchor="start">Logits</text>
+
+  
+  
+  <path d="M 155,515 L 155,527 L 231,527 L 231,515" fill="none" stroke="#6350a8" stroke-width="2" />
+  <text x="193" y="550" class="bracket-label" fill="#6350a8">normalizer</text>
+
+  
+  <path d="M 285,515 L 285,527 L 1600,527 L 1600,515" fill="none" stroke="#1d62bd" stroke-width="2" />
+  <text x="942" y="550" class="bracket-label" fill="#1d62bd">features (nn.Sequential) + _pool_axis3</text>
+
+  
+  <path d="M 1648,515 L 1648,527 L 1985,527 L 1985,515" fill="none" stroke="#c0392b" stroke-width="2" />
+  <text x="1816" y="550" class="bracket-label" fill="#c0392b">flatten → classifier (nn.Sequential)</text>
+
+  
+  <g transform="translate(530, 585)">
+    <rect x="0" y="0" width="12" height="12" fill="#7e6bc4" class="box-stroke" />
+    <text x="18" y="10" class="layer-sub" style="text-anchor: start;">ZeroMeanConv2d</text>
+
+    <rect x="135" y="0" width="12" height="12" fill="#2b7de9" class="box-stroke" />
+    <text x="153" y="10" class="layer-sub" style="text-anchor: start;">Conv2d + BN + LeakyReLU</text>
+
+    <rect x="315" y="0" width="12" height="12" fill="#109b6c" class="box-stroke" />
+    <text x="333" y="10" class="layer-sub" style="text-anchor: start;">2D Pooling</text>
+
+    <rect x="425" y="0" width="12" height="12" fill="#34c38f" class="box-stroke" />
+    <text x="443" y="10" class="layer-sub" style="text-anchor: start;">Axis-3 Stat Pooling</text>
+
+    <rect x="575" y="0" width="12" height="12" fill="#d9534f" class="box-stroke" />
+    <text x="593" y="10" class="layer-sub" style="text-anchor: start;">Linear + BN + LeakyReLU + Dropout</text>
+
+    <rect x="815" y="0" width="12" height="12" fill="#e67e22" class="box-stroke" />
+    <text x="833" y="10" class="layer-sub" style="text-anchor: start;">Output Linear</text>
+  </g>
+
+  <text x="1090" y="635" class="footer">
+    B = batch, C = in_channels, F = frequency (height), T = time (depth). Box width ∝ channels; height/depth scaled schematically (not to exact pixel ratio).
+  </text>
+  <text x="1090" y="652" class="footer">
+    Unpadded 3×3 convolutions reduce spatial dims by 2 per layer: F₁ = F−2, F₂ = F−4, F₃ = F−6, F₄ = F−8, F₅ = F−10; T₁ = T−2, T₂ = T−4, T₃ = ⌊T₂/2⌋−2, T₄ = T₃−2, T₅ = ⌊T₄/2⌋−2.
+  </text>
+</svg>

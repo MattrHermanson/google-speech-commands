@@ -7,11 +7,26 @@ authors = [
     { name = "MattrHermanson", email = "matth2004@outlook.com" }
 ]
 requires-python = ">=3.15"
-dependencies = ["torch", "numpy", "tensorboard", "torchmetrics"]
+dependencies = [
+    "torch",
+    "torchvision",
+    "torchaudio",
+    "numpy",
+    "tensorboard",
+    "torchmetrics",
+    "matplotlib",
+    "tqdm",
+    "scipy",
+    "soundfile>=0.14.0",
+    "sounddevice>=0.5.6",
+]
 
 [project.scripts]
 main = "google_speech_commands.main:main"
 tb = "google_speech_commands.utils:launch_tb"
+visual = "google_speech_commands.visualize:main"
+demo = "google_speech_commands.demo:main" # TODO: configure to use best model
+predict = "google_speech_commands.main:predict_cli"
 
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]

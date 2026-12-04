@@ -40,12 +40,6 @@ profile.json.gz
 # MkDocs
 /site
 
-# Generated reference docs (use `cargo dev generate-all` to regenerate)
-/docs/reference/cli.md
-/docs/reference/environment.md
-/docs/reference/.preview-features.md
-/docs/reference/settings.md
-
 # macOS
 **/.DS_Store
 
@@ -63,4 +57,8 @@ profile.json.gz
 !.codex/skills/load-github-action-thread/**
 
 data/*
+!data/ir-samples/
+!data/noise-samples/
+!data/classes.txt
+
 runs/*
